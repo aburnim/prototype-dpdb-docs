@@ -14,7 +14,8 @@
     "lint": "python3 scripts/style_check.py docs && python3 scripts/link_terms.py --check",
     "terms": "python3 scripts/link_terms.py",
     "build:execute": "myst build --html --execute",
-    "deploy": "zsh scripts/deploy_pages.sh"
+    "deploy": "zsh scripts/deploy_pages.sh",
+    "gdoc": "python3 scripts/gdoc_export.py && cd _build/gdoc && pandoc dynamic-pdb-docs-review.html -f html -t docx -o review-draft.docx && open ."
   },
   "keywords": [],
   "author": "",
