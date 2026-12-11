@@ -15,7 +15,7 @@
     "terms": "python3 scripts/link_terms.py",
     "build:execute": "myst build --html --execute",
     "deploy": "zsh scripts/deploy_pages.sh",
-    "gdoc": "python3 scripts/gdoc_export.py && cd _build/gdoc && pandoc dynamic-pdb-docs-review.html -f html -t docx -o review-draft.docx && open ."
+    "gdoc": "python3 scripts/gdoc_export.py && cd _build/gdoc && pandoc dynamic-pdb-docs-review.html -f html -t docx -o \"Dynamic PDB Documentation (review draft, $(date +%F)).docx\" && open ."
   },
   "keywords": [],
   "author": "",
