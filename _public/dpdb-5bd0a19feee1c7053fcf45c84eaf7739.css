@@ -1,0 +1,380 @@
+/* Dynamic PDB look for the MyST book theme.
+   Tokens copied from website/src/app/globals.css on prism-science/dynamic-pdb main (895ad21):
+   white ground, #1A1E2A ink, #5F616B grey, #EAEBF4 tint, #663BE4 purple as the only accent.
+   IBM Plex Sans for prose and names, IBM Plex Mono in small tracked capitals for labels.
+   Corners 2px, flat panels, hairline rules. The live site has no dark mode, so .dark repeats :root. */
+
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap");
+
+:root,
+.dark {
+  --dpdb-ink: #1a1e2a;
+  --dpdb-text-secondary: #3d414f;
+  --dpdb-muted: #5f616b;
+  --dpdb-faint: #9a9dab;
+  --dpdb-tint: #eaebf4;
+  --dpdb-desk: #f6f6fa;
+  --dpdb-surface-muted: #f4f4f9;
+  --dpdb-border: #e6e7f0;
+  --dpdb-border-strong: #d0d2e0;
+  --dpdb-accent: #663be4;
+  --dpdb-accent-hover: #5730c7;
+  --dpdb-accent-soft: #f1edfd;
+  --dpdb-accent-line: #d9cffa;
+  --dpdb-header-bg: #1a1e2a;
+  --dpdb-header-fg-muted: #a8abb8;
+  --dpdb-shadow-md: 0 6px 18px rgba(26, 30, 42, 0.1);
+  --dpdb-sans: "IBM Plex Sans", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --dpdb-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+  --myst-color-link: var(--dpdb-accent);
+  --myst-color-link-hover: var(--dpdb-accent-hover);
+  --myst-color-link-underline: var(--dpdb-accent-line);
+  --myst-color-active: var(--dpdb-accent);
+  --myst-color-active-bg: var(--dpdb-accent-soft);
+  --myst-color-active-surface: var(--dpdb-accent-soft);
+  --myst-color-primary: var(--dpdb-accent);
+  --myst-color-primary-hover: var(--dpdb-accent-hover);
+  --myst-color-focus-ring: var(--dpdb-accent);
+  --myst-color-focus-outline: var(--dpdb-accent-line);
+  --myst-color-accent-text: var(--dpdb-accent);
+  --myst-color-accent-surface: var(--dpdb-accent-soft);
+  --myst-color-accent-surface-border: var(--dpdb-accent-line);
+  --myst-color-accent-surface-text: #2b2648;
+  --myst-color-bg: #ffffff;
+  --myst-color-bg-secondary: var(--dpdb-desk);
+  --myst-color-surface: var(--dpdb-surface-muted);
+  --myst-color-surface-hover: #efebfb;
+  --myst-color-text: var(--dpdb-ink);
+  --myst-color-text-secondary: var(--dpdb-text-secondary);
+  --myst-color-text-tertiary: var(--dpdb-muted);
+  --myst-color-prose-body: var(--dpdb-ink);
+  --myst-color-border: var(--dpdb-border);
+  --myst-color-border-strong: var(--dpdb-border-strong);
+  --myst-color-inverse-bg: var(--dpdb-ink);
+  --myst-color-inverse-text: #ffffff;
+  --myst-color-code: var(--dpdb-text-secondary);
+  --myst-color-kbd-shadow: rgba(26, 30, 42, 0.1);
+  --myst-color-info: var(--dpdb-accent);
+  --myst-color-info-bg: var(--dpdb-accent-soft);
+  --myst-color-info-text: var(--dpdb-accent);
+  --myst-color-success: #0e7c57;
+  --myst-color-success-bg: #e7f6f0;
+  --myst-color-success-text: #0e7c57;
+  --myst-color-tip: #0e7c57;
+  --myst-color-tip-bg: #e7f6f0;
+  --myst-color-tip-text: #0e7c57;
+  --myst-color-warning: #c99a2e;
+  --myst-color-warning-bg: #fbf3e1;
+  --myst-color-warning-text: #8a6414;
+  --myst-color-danger: #b4231d;
+  --myst-color-danger-bg: #fbecea;
+  --myst-color-danger-text: #b4231d;
+  --myst-color-error: #b4231d;
+  --myst-color-error-bg: #fbecea;
+  --myst-color-error-text: #b4231d;
+  --myst-color-proof: var(--dpdb-muted);
+  --myst-color-proof-bg: var(--dpdb-surface-muted);
+  --myst-color-proof-text: var(--dpdb-text-secondary);
+  color-scheme: light;
+}
+
+/* Type: Plex Sans for prose, Plex Mono for code and labels. */
+html,
+body,
+.prose {
+  font-family: var(--dpdb-sans);
+  -webkit-font-smoothing: antialiased;
+}
+code,
+pre,
+kbd,
+.hljs,
+.myst-code-body {
+  font-family: var(--dpdb-mono) !important;
+}
+
+/* Header: the dark ink bar, 48px, no blur or shadow. */
+.myst-top-nav {
+  background: var(--dpdb-header-bg) !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+  min-height: 48px !important;
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+}
+.myst-top-nav .myst-home-link,
+.myst-top-nav .myst-home-link span {
+  color: #ffffff !important;
+  font-family: var(--dpdb-mono);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.myst-top-nav .myst-home-link img {
+  width: 32px;
+  height: 32px;
+}
+.myst-top-nav-menu-button {
+  color: var(--dpdb-header-fg-muted) !important;
+}
+.myst-search-bar {
+  height: 28px !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 2px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: var(--dpdb-header-fg-muted) !important;
+  font-size: 13px;
+}
+.myst-search-shortcut kbd {
+  background: transparent !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: var(--dpdb-header-fg-muted) !important;
+  box-shadow: none !important;
+}
+/* The live site is light only. */
+.myst-theme-button {
+  display: none !important;
+}
+
+/* The draft notice in the bar, styled as the site notice: amber, small capitals. */
+.myst-top-nav p:has(> strong) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 0 16px;
+  padding: 0 8px;
+  height: 22px;
+  border: 1px solid rgba(255, 201, 60, 0.45);
+  border-radius: 2px;
+  background: rgba(255, 201, 60, 0.1);
+  color: rgba(255, 215, 106, 0.75);
+  font-family: var(--dpdb-mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.myst-top-nav p:has(> strong) strong {
+  color: #ffd76a;
+  font-weight: 500;
+}
+.myst-top-nav p:has(> strong)::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  background: #ffc93c;
+}
+
+/* Left rail: section names in the label voice, pages in Plex Sans 13px, the current page on the soft accent. */
+.myst-toc {
+  font-size: 13px;
+}
+.myst-toc-item {
+  border-radius: 2px !important;
+  color: var(--dpdb-text-secondary);
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+  margin-top: 1px !important;
+  margin-bottom: 1px !important;
+}
+.myst-toc-item:hover {
+  background: var(--dpdb-surface-muted) !important;
+  color: var(--dpdb-ink);
+}
+.myst-toc-item.myst-toc-item-exact,
+.myst-toc-item.active {
+  background: var(--dpdb-accent-soft) !important;
+  color: var(--dpdb-accent) !important;
+  font-weight: 550;
+}
+div.myst-toc-item > div,
+.myst-toc > a.myst-toc-item.font-bold {
+  font-family: var(--dpdb-mono);
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dpdb-muted) !important;
+}
+.myst-primary-sidebar-footer,
+.myst-made-with-myst {
+  color: var(--dpdb-faint) !important;
+  font-size: 12px;
+}
+
+/* Breadcrumb as the purple eyebrow above the title. */
+.myst-breadcrumbs,
+.myst-breadcrumbs a,
+.myst-breadcrumbs span {
+  color: var(--dpdb-accent) !important;
+  font-family: var(--dpdb-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.myst-fm-block-header {
+  margin-bottom: 8px !important;
+}
+
+/* Headings and prose at the live docs measure. */
+.myst-fm-block-title {
+  color: var(--dpdb-ink);
+  font-family: var(--dpdb-sans);
+  font-size: 30px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.01em;
+}
+article h2 {
+  color: var(--dpdb-ink);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-top: 2.2em;
+}
+article h3 {
+  color: var(--dpdb-ink);
+  font-size: 17px;
+  font-weight: 600;
+}
+article p,
+article li {
+  color: var(--dpdb-ink);
+  font-size: 15px;
+  line-height: 1.65;
+}
+article strong {
+  color: var(--dpdb-ink);
+  font-weight: 600;
+}
+
+/* Links: purple, no underline until hover. Term links keep a dotted underline so a reader knows they open a definition. */
+article a {
+  color: var(--dpdb-accent);
+  text-decoration: none;
+}
+article a:hover {
+  color: var(--dpdb-accent-hover);
+  text-decoration: underline;
+}
+article a[href*="#term-"] {
+  color: inherit;
+  text-decoration: underline dotted var(--dpdb-accent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+article a[href*="#term-"]:hover {
+  color: var(--dpdb-accent);
+}
+
+/* Inline code: mono on the tint, no pink. */
+article :not(pre) > code {
+  color: var(--dpdb-text-secondary);
+  background: var(--dpdb-surface-muted);
+  border: 1px solid var(--dpdb-border);
+  border-radius: 2px;
+  padding: 0.05em 0.35em;
+  font-size: 0.86em;
+  font-weight: 400;
+}
+article :not(pre) > code::before,
+article :not(pre) > code::after {
+  content: none !important;
+}
+
+/* Code blocks: flat sheet on the desk grey, hairline edge. */
+.myst-code {
+  background: var(--dpdb-desk) !important;
+  border: 1px solid var(--dpdb-border);
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+.myst-code-body {
+  background: transparent !important;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+.myst-code .hljs-string { color: #5730c7; }
+.myst-code .hljs-keyword,
+.myst-code .hljs-built_in { color: var(--dpdb-ink); font-weight: 600; }
+.myst-code .hljs-comment { color: var(--dpdb-faint); }
+
+/* Tables: hairlines, a muted head row in the label voice, the first column in semibold. */
+article table {
+  width: 100%;
+  border: 1px solid var(--dpdb-border);
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+article thead th,
+article table tr:first-child th {
+  background: var(--dpdb-surface-muted);
+  color: var(--dpdb-muted);
+  font-family: var(--dpdb-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  text-align: left;
+}
+article th,
+article td {
+  padding: 11px 14px !important;
+  border-bottom: 1px solid var(--dpdb-border);
+  vertical-align: top;
+  color: var(--dpdb-ink);
+}
+article tbody td:first-child {
+  font-weight: 600;
+}
+
+/* Admonitions and the draft banner: flat, 2px corners. */
+.myst-admonition {
+  box-shadow: none !important;
+  border-radius: 2px !important;
+}
+.myst-admonition-header-text {
+  font-family: var(--dpdb-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+/* Floating surfaces (hover definitions, menus) carry the one shadow. */
+[data-radix-popper-content-wrapper] > div {
+  border-radius: 2px !important;
+  border: 1px solid var(--dpdb-border) !important;
+  box-shadow: var(--dpdb-shadow-md) !important;
+  font-family: var(--dpdb-sans);
+}
+
+/* Glossary terms in the dictionary read as names. */
+article dl dt {
+  color: var(--dpdb-ink);
+  font-weight: 600;
+}
+
+/* Right-hand outline: "On this page" in the label voice. */
+.myst-outline-title,
+nav[aria-label="Document Outline"] > div:first-child {
+  font-family: var(--dpdb-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dpdb-ink);
+}
+
+/* Previous and next links: flat, hairline. */
+.myst-footer-link {
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+.myst-footer-link:hover {
+  border-color: var(--dpdb-accent) !important;
+}

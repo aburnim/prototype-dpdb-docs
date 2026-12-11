@@ -1,0 +1,84 @@
+---
+title: Every computed model links to the runs, inputs and outputs that produced the model
+short_title: Provenance
+options:
+  audiences: [biologist, computational, method-developer, contributor]
+  tier: 2
+  checked_against:
+    main: 895ad21
+    schema: 0.4.0
+    api: 1.3.0
+    date: 2026-12-10
+---
+
+```{include} _draft.md
+```
+
+A {term}`run` records one software execution with the program name, program version, input files and output files, so each model traces back to the experimental data the model was fitted to.
+
+## Brief example: one run turns one reflection file into one model and one log
+
+The run behind model `dpdb_ube2dzua_m_002` (PDB entry 7C24) reads one L1 reflection file and writes two L2 files. Each file carries a SHA-256 {term}`checksum` computed from the stored bytes:
+
+```bash
+$ curl -s -H 'Accept: application/vnd.api+json' \
+    'https://dynamicpdb.com/api/v1/entries/dpdb_ube2dzua/models/dpdb_ube2dzua_m_002/artifacts?limit=100' \
+  | jq -r '.meta.relations[] as $r
+      | (.data[] | select(.id == $r.artifact_id) | .attributes) as $a
+      | (.meta.runs[] | select(.id == $r.run_id)) as $run
+      | [$run.software_name, $run.software_version, $r.direction, $a.name, $a.checksum.sha256[0:12]] | @tsv'
+PHENIX  2.0_5824  input   7c24-sf.cif   8b69b04a6c36
+PHENIX  2.0_5824  output  7c24_020.log  916fe4fea5fa
+PHENIX  2.0_5824  output  7c24_020.pdb  35daf7a5f48b
+```
+
+**You'll learn**
+
+- Which fields a run record holds, and which fields are required.
+- How the API returns runs and the input and output links.
+- Where provenance stops: what the records show and what the records do not show.
+
+## A run record names the software, the files and, where available, the command
+
+| Field | Required | Content |
+|---|---|---|
+| `software_name` | Yes | Program name, such as `PHENIX`, `REFMAC` or `qFit` |
+| `software_version` | Yes | Exact program version, such as `2.0_5824` |
+| Input links | Yes, at least one | Files the run read, with `direction: input` |
+| Output links | Yes, at least one | Files the run wrote, with `direction: output` |
+| `command` | Where available | The verbatim command line |
+| `parameters` | Where available | Structured JSON parameters |
+| `started_at`, `finished_at` | No | Execution times |
+
+Every model that is not an unchanged archive import needs at least one run. Model building, refinement and later processing are separate runs, recorded in the order the executions happened. An unchanged PDB archive import uses the PDB accession as provenance, so a Deposited model can have no run.
+
+When a manifest names no program, the submission CLI reads the software name and version from PDBx/mmCIF [`_software`](https://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Categories/software.html) or the PDB `REMARK 3 PROGRAM` record of the coordinate file. The link from one execution to the input and output files is a Dynamic PDB extension, comparable to PDB-IHM [`_ihm_modeling_protocol`](https://mmcif.wwpdb.org/dictionaries/mmcif_ihm_ext.dic/Categories/ihm_modeling_protocol.html).
+
+## The file list of a model returns the runs and links in `meta`
+
+`GET /v1/entries/{entry_id}/models/{model_id}/artifacts` returns the files of the model in `data`, and two arrays in `meta` on every page:
+
+- `meta.runs[]`: each run record of the model revision.
+- `meta.relations[]`: one row per link, with `run_id`, `artifact_id` and `direction` (`input` or `output`).
+
+Join the two arrays on `run_id` and `artifact_id`, as the example above does. Entry-level files, such as a FASTA file, come from `GET /v1/entries/{entry_id}/artifacts`.
+
+## Each metric names the software that produced the value
+
+Every {term}`metric` records `software_name` and, where possible, `software_version`. A metric computed by a registry job also records `run_id`, and that run holds the command, settings, input files and full report. A metric with no `run_id` came with the model from the source and may follow another definition.
+
+For PDB entry 7C24, the deposited model reports R-free from `REFMAC 5.8.0258` and clashscore from `wwPDB validation pipeline`. The three other models report every score from `PHENIX 2.0_5824`. Scores from different programs do not compare directly; see [](compare-fairly.md).
+
+## Provenance records show what ran, not whether the result is correct
+
+- **Shown:** which program and version produced each file and score, which files went in and came out, and the exact bytes of every stored file.
+- **Not shown as fields:** the R-free test-set flags, the refinement strategy and the restraint weights. Those details sit in the run `parameters`, the `command` or the output log. For the 7C24 run above, `command` is null and `parameters` is empty, so the log file is the only record of the settings.
+- **Not a judgment:** a complete run record means the model sources and processing are documented. A complete record does not mean the model is correct.
+
+## Read more: record types, file checks and fair comparison
+
+- How entries, models, files and runs link: [](data-organization.md)
+- Download a file and check the SHA-256: [](download-and-checksum.md)
+- When scores of two models compare: [](compare-fairly.md)
+
+**Checked against:** main `895ad21`, Schema v0.4.0, API 1.3.0, production API on 2026-12-10.

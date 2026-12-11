@@ -1,0 +1,89 @@
+---
+title: Every downloaded file can be checked against the recorded SHA-256
+short_title: Download and checksum
+options:
+  audiences: [biologist, computational, method-developer]
+  tier: 3
+  checked_against:
+    main: 895ad21
+    schema: 0.4.0
+    api: 1.3.0
+    date: 2026-12-10
+---
+
+```{include} _draft.md
+```
+
+Each file record carries a SHA-256 {term}`checksum` computed from the stored bytes, so a downloaded file can be verified byte for byte without an account.
+
+## Brief example: one coordinate file, one checksum, one `OK`
+
+```bash
+$ curl -s -H 'Accept: application/vnd.api+json' \
+    'https://dynamicpdb.com/api/v1/entries/dpdb_ube2dzua/models/dpdb_ube2dzua_m_002/artifacts?levels=L2&limit=100' \
+  | jq -r '.data[] | select(.attributes.type == "model")
+      | [.attributes.name, .attributes.checksum.sha256, .attributes.uri] | @tsv'
+7c24_020.pdb  35daf7a5f48b4c4e3bc7cb418d08696378f0fc7f38fac2b80f3e44d541a54d16  https://files.dynamicpdb.com/.../7c24_020.pdb
+
+$ curl -fsSL '<uri from the line above>' -o 7c24_020.pdb
+$ echo '35daf7a5f48b4c4e3bc7cb418d08696378f0fc7f38fac2b80f3e44d541a54d16  7c24_020.pdb' | shasum -a 256 -c
+7c24_020.pdb: OK
+```
+
+On Linux, `sha256sum -c` replaces `shasum -a 256 -c`.
+
+**You'll learn**
+
+- Which checksum field to trust, and what each checksum status means.
+- How to verify one file, and how to verify a bulk archive.
+- What a file record states when no copy is kept.
+
+## Two SHA-256 fields separate the declared value from the computed value
+
+| Field | Set by | Meaning |
+|---|---|---|
+| `sha256` | The uploader | The digest declared when the file was added. Can be null, such as for a file linked from the PDB archive |
+| `checksum.sha256` | The checksum job | The digest of the bytes read from the file. Use this value to verify a download |
+| `checksum.status` | The checksum job | `verified`: the bytes match the declared digest and size, or nothing was declared. `mismatch`: the bytes differ from the declared values. `pending`: not read yet. `failed`: the bytes could not be read |
+| `checksum.copy_status` | The checksum job | `own_storage`: uploaded to registry storage. `copied`: an external file with a registry copy at `checksum.stored_uri`. `over_limit`: larger than 1 GiB, linked only. `mismatch`, `copy_failed`, `copy_off`: no copy kept, with the reason |
+
+A SHA-256 digest is 64 lowercase hexadecimal characters ([NIST FIPS 180-4](https://doi.org/10.6028/NIST.FIPS.180-4)). Identical digests prove identical bytes. Identical digests do not show that two models were evaluated the same way.
+
+## A file linked from the PDB archive has a computed digest and a registry copy
+
+The reflection file of 7C24 is linked from RCSB. The uploader declared no digest, so `sha256` is null. The checksum job read the file, computed the digest and stored a copy:
+
+```bash
+$ curl -s -H 'Accept: application/vnd.api+json' \
+    'https://dynamicpdb.com/api/v1/entries/dpdb_ube2dzua/models/dpdb_ube2dzua_m_002/artifacts?levels=L1&limit=100' \
+  | jq -c '.data[].attributes | {name, uri, sha256, status: .checksum.status,
+      copy: .checksum.copy_status, computed: .checksum.sha256[0:12]}'
+{"name":"7c24-sf.cif","uri":"https://files.rcsb.org/download/7C24-sf.cif","sha256":null,"status":"verified","copy":"copied","computed":"8b69b04a6c36"}
+```
+
+Download the copy at `checksum.stored_uri` to receive the exact bytes the digest describes. The source URL can later serve different bytes.
+
+## Bulk archives hold up to 10 GB and list every file in `manifest.tsv`
+
+To download the files of many models, select the models in [search results](https://dynamicpdb.com/browse) or on entry pages and open the download panel. The API route is the same: save a selection with `POST /v1/selections`, then request an archive with `POST /v1/downloads`. No account is needed.
+
+- **File choice:** `original_mmcif` (PDB archive mmCIF files), `modified_coordinates` (registry model files) or `all_files` (every file of the selected models and entries).
+- **Preview:** send `prepare: false` to plan the archive without reading any file. The plan reports counts, sizes, linked and unavailable files, and checksum status.
+- **Limits:** one zip of at most 10 GB of files, offered for 7 days. The selection is kept indefinitely, and the version each selection pinned is always the version archived.
+- **Verification:** every included file is checked against the recorded SHA-256 while the archive is built, and `archive_sha256` checks the finished zip.
+- **`manifest.tsv`:** one row per file, with availability (`included`, `linked` or `unavailable`), the reason for any file left out, the SHA-256 and the reuse terms. The manifest header names the Schema and API versions.
+- **Reuse terms:** `cc0` for PDB archive files and Prism models (CC0 1.0), `not_confirmed` for files other people deposited until the depositor confirms, and `repository` for files another repository holds.
+
+For more than 10 GB, the script on the [Download](https://dynamicpdb.com/download) page downloads a saved selection file by file, with no size limit.
+
+## Record IDs, digests and the retrieval date for reproducible work
+
+An entry or model ID resolves to the active revision, and a newer revision can replace the files. For a reproducible analysis, record the entry and model IDs, the SHA-256 of every file used, the retrieval date and the `Dynamic-PDB-API-Version` and `Dynamic-PDB-Schema-Version` response headers.
+
+## Read more: provenance and record types
+
+- How runs link input and output files: [](provenance.md)
+- File type, level and format: [](data-organization.md)
+- Checksum and copy limit definitions: [](dictionary.md)
+
+**Checked against:** main `895ad21`, Schema v0.4.0, API 1.3.0, production API on 2026-12-10.
