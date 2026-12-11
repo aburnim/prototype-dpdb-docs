@@ -1,0 +1,62 @@
+# Dynamic PDB documentation: local MyST preview (draft, not production)
+# Build: npm run build   Preview: npm start
+version: 1
+project:
+  id: 5b1c7e2a-dpdb-docs-preview
+  title: Dynamic PDB documentation (draft)
+  description: Draft documentation for the Dynamic PDB, a living, open registry for heterogeneity-aware structural biology.
+  keywords: [structural biology, heterogeneity, PDBx/mmCIF, FAIR]
+  github: https://github.com/prism-science/dynamic-pdb
+  # Citation data pinned from doi.org so builds do not depend on live lookups.
+  bibliography: [references.bib]
+  abbreviations:
+    FAIR: Findable, Accessible, Interoperable and Reusable
+    RSCC: real-space correlation coefficient
+    CCD: Chemical Component Dictionary
+    IHM: integrative/hybrid methods
+    altloc: alternate location indicator
+  # Reading order matches the review doc page map (Tier 1, Tier 2, then Tier 3).
+  # Keep every page at the top level: a page nested under a title folds away in the sidebar.
+  toc:
+    - file: docs/index.md
+    - title: What the registry is for
+      children: []
+    - file: docs/purpose.md
+    - file: docs/what-you-can-do.md
+    - file: docs/scope.md
+    - title: Terms and records
+      children: []
+    - file: docs/terms.md
+    - file: docs/dictionary.md
+    - file: docs/data-organization.md
+    - file: docs/provenance.md
+    - file: docs/compare-fairly.md
+    - title: Short answers, one question each
+      children: []
+    - file: docs/what-do-you-want-to-do.md
+    - file: docs/find-entry-by-pdb-id.md
+    - file: docs/what-rscc-means.md
+    - file: docs/download-and-checksum.md
+    - file: docs/submit-a-manifest.md
+    - title: Using the website
+      children: []
+    - file: docs/interface-guide.md
+    - file: docs/heterogeneity-viewer.md
+    - title: Worked examples
+      children: []
+    - file: docs/tutorial-pdb-to-metrics.md
+    - file: docs/tutorial-four-routes.md
+    - file: docs/walkthrough-alternate-conformation.md
+site:
+  template: book-theme
+  options:
+    folders: true
+    # Look of dynamicpdb.com: tokens, fonts and logo copied from website/ on main (895ad21).
+    style: assets/dpdb.css
+    logo: assets/prism-mark-white.png
+    logo_text: Dynamic PDB
+    logo_alt: Dynamic PDB
+    favicon: assets/icon.png
+  parts:
+    navbar_end: "**Draft docs** · not production"
+    primary_sidebar_footer: "Draft documentation preview for the Dynamic PDB, Prism project."

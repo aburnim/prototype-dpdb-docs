@@ -1,0 +1,12 @@
+name: dpdb-docs
+channels: [conda-forge]
+dependencies:
+  - nodejs=22
+  - python=3.12
+  # Executed tutorials (myst build --execute): a Jupyter server, a kernel, and the libraries the cells import.
+  - jupyter_server
+  - ipykernel
+  - requests
+  - pandas
+  # Interface guide: numbered markers drawn on the captured screenshots (scripts/gui/annotate.py).
+  - pillow

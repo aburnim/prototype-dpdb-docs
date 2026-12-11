@@ -1,0 +1,208 @@
+{
+ "header": {
+  "1": {
+   "key": "home",
+   "width": 173
+  },
+  "2": {
+   "key": "browse",
+   "width": 160
+  },
+  "3": {
+   "key": "download",
+   "width": 160
+  },
+  "4": {
+   "key": "about",
+   "width": 160
+  },
+  "5": {
+   "key": "notice",
+   "width": 341
+  },
+  "6": {
+   "key": "search",
+   "width": 337
+  },
+  "7": {
+   "key": "login",
+   "width": 140
+  }
+ },
+ "browse-cards": {
+  "1": {
+   "key": "filters",
+   "width": 157
+  },
+  "2": {
+   "key": "hint",
+   "width": 1128
+  },
+  "3": {
+   "key": "views",
+   "width": 235
+  },
+  "4": {
+   "key": "card",
+   "width": 160
+  },
+  "5": {
+   "key": "facts",
+   "width": 160
+  },
+  "6": {
+   "key": "select",
+   "width": 318
+  }
+ },
+ "browse-table": {},
+ "browse-filters": {
+  "1": {
+   "key": "panel",
+   "width": 158
+  },
+  "2": {
+   "key": "entry",
+   "width": 302
+  },
+  "3": {
+   "key": "model",
+   "width": 144
+  },
+  "4": {
+   "key": "count",
+   "width": 708
+  },
+  "5": {
+   "key": "api",
+   "width": 165
+  },
+  "6": {
+   "key": "selectall",
+   "width": 169
+  }
+ },
+ "model-overview": {
+  "1": {
+   "key": "identity",
+   "width": 189
+  },
+  "2": {
+   "key": "tour",
+   "width": 160
+  },
+  "3": {
+   "key": "select",
+   "width": 193
+  },
+  "4": {
+   "key": "download",
+   "width": 177
+  },
+  "5": {
+   "key": "rail",
+   "width": 360
+  },
+  "6": {
+   "key": "tabs",
+   "width": 1086
+  },
+  "7": {
+   "key": "evaluations",
+   "width": 1066
+  },
+  "8": {
+   "key": "compounds",
+   "width": 160
+  },
+  "9": {
+   "key": "data",
+   "width": 1098
+  }
+ },
+ "model-download-menu": {},
+ "model-structure": {
+  "1": {
+   "key": "summary",
+   "width": 280
+  },
+  "2": {
+   "key": "canvas",
+   "width": 414
+  },
+  "3": {
+   "key": "switchboard",
+   "width": 160
+  },
+  "4": {
+   "key": "tray",
+   "width": 160
+  },
+  "5": {
+   "key": "lanes",
+   "width": 145
+  }
+ },
+ "model-experiment": {
+  "1": {
+   "key": "snapshot",
+   "width": 541
+  },
+  "2": {
+   "key": "crystal",
+   "width": 541
+  },
+  "3": {
+   "key": "collection",
+   "width": 1066
+  },
+  "4": {
+   "key": "refinement",
+   "width": 541
+  },
+  "5": {
+   "key": "rms",
+   "width": 541
+  },
+  "6": {
+   "key": "software",
+   "width": 541
+  }
+ },
+ "model-versions": {},
+ "entry-sequence": {
+  "1": {
+   "key": "chain",
+   "width": 124
+  },
+  "2": {
+   "key": "fit",
+   "width": 159
+  },
+  "3": {
+   "key": "lanes",
+   "width": 1084
+  }
+ },
+ "hs-overview": {},
+ "hs-toolbar": {},
+ "hs-density-flyout": {},
+ "hs-density-on": {},
+ "hs-residue": {},
+ "hs-right-click": {},
+ "hs-clipped": {},
+ "hs-selection-flyout": {},
+ "hs-style-board": {},
+ "hs-switchboard": {},
+ "hs-sequence": {},
+ "hs-entry-panel": {},
+ "hs-toolbar-map": {},
+ "hs-right-click-map": {},
+ "hs-style-board-map": {},
+ "hs-card-buttons": {},
+ "hs-switchboard-map": {},
+ "hs-sequence-left": {},
+ "hs-sequence-right": {},
+ "hs-clipped-zoom": {},
+ "hs-replicas": {}
+}

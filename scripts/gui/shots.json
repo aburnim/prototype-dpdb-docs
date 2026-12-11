@@ -1,0 +1,1113 @@
+{
+  "_about": "Views captured for docs/interface-guide.md. capture.cjs saves each view as raw/<name>.png plus raw/<name>.json (element boxes); annotate.py draws a numbered marker on each target, in list order, and crops to the clip. Targets: a CSS selector, 'text:<exact text>' for the smallest visible element with that text (a trailing '*' is ignored), or 'prefix:<start of text>'. Text targets missing from the capture are resolved from the saved text positions in raw/<name>.json, so a new text marker needs no new capture. Clip: [x, y, width, height] in page pixels, 'target:<key>' with 16 px padding, or 'full'. An optional third item on a target places the marker: 'left' (default) or 'above'. A text target may end with '|x<N' or '|x>N' to match only left or right of page x = N. scale: device pixel ratio of the captures, so zoomed details stay sharp. Placement flags (third item, comma-separated): 'above' puts the map marker above the target; 'down' extends the detail crop to the next target below in the same column; 'wide' extends the detail crop to the full width of the view. clip 'targets' crops to the union of the view's markers plus 'pad' CSS pixels (default 24). A session ('snapshots') loads once and saves each snapshot after its actions: click, hover, move [x, y], rightclick [x, y], press <key>, lane {label, residue, first, last}, each with an optional wait in ms. A 'box:x,y,w,h' target is a literal area in CSS pixels, for parts no label or text names, such as a canvas. More actions: clickrel {of, dx, dy} clicks beside a labelled control; wheel {at, dy, times} zooms with the mouse wheel. 'views' are extra annotated images cut from a captured snapshot ('source'), with no capture of their own. 'zoom' scales a view on the page (on-screen width = CSS width x zoom, at most the docs column); markers are sized for that width.",
+  "base": "https://dev.dynamicpdb.com",
+  "viewport": [
+    1440,
+    1000
+  ],
+  "shots": [
+    {
+      "name": "header",
+      "url": "/browse?query=6B8X",
+      "clip": [
+        0,
+        0,
+        1440,
+        52
+      ],
+      "markers": "below",
+      "targets": [
+        [
+          "home",
+          "a[aria-label='Dynamic PDB home']"
+        ],
+        [
+          "browse",
+          "header a[href='/browse']"
+        ],
+        [
+          "download",
+          "header a[href='/download']"
+        ],
+        [
+          "about",
+          "header nav a:nth-child(3)"
+        ],
+        [
+          "notice",
+          "header p"
+        ],
+        [
+          "search",
+          "input[aria-label='Search entries']"
+        ],
+        [
+          "login",
+          "text:Log in"
+        ]
+      ]
+    },
+    {
+      "name": "browse-cards",
+      "url": "/browse?query=6B8X",
+      "clip": [
+        0,
+        48,
+        1440,
+        300
+      ],
+      "targets": [
+        [
+          "filters",
+          "text:Filter models"
+        ],
+        [
+          "hint",
+          "text:To download models, use Select on an entry, or pick a filter to select many at once."
+        ],
+        [
+          "views",
+          "[aria-label='Layout']"
+        ],
+        [
+          "card",
+          "text:PDB 6B8X"
+        ],
+        [
+          "facts",
+          "text:1.74 Å"
+        ],
+        [
+          "select",
+          "button[class*='cardSelectButton']"
+        ]
+      ]
+    },
+    {
+      "name": "browse-table",
+      "url": "/browse?query=6B8X",
+      "actions": [
+        {
+          "click": "text:Table"
+        }
+      ],
+      "clip": [
+        316,
+        48,
+        1124,
+        300
+      ],
+      "targets": [
+        [
+          "views",
+          "[aria-label='Layout']"
+        ]
+      ],
+      "details": false
+    },
+    {
+      "name": "browse-filters",
+      "url": "/browse?model_type=Multiconformer",
+      "clip": [
+        0,
+        48,
+        1020,
+        640
+      ],
+      "targets": [
+        [
+          "panel",
+          "text:Filter models|x<330"
+        ],
+        [
+          "entry",
+          "text:Entry|x<330"
+        ],
+        [
+          "model",
+          "text:Model type|x<330"
+        ],
+        [
+          "count",
+          "text:2 models match these filters"
+        ],
+        [
+          "api",
+          "text:Same search in the API:"
+        ],
+        [
+          "selectall",
+          "text:Select all 2 results"
+        ]
+      ]
+    },
+    {
+      "name": "model-overview",
+      "url": "/entries/dpdb_v2rohesu/models/dpdb_v2rohesu_m_002",
+      "clip": "full",
+      "targets": [
+        [
+          "identity",
+          "[data-tour='identity']"
+        ],
+        [
+          "tour",
+          "text:Take the tour",
+          "above"
+        ],
+        [
+          "select",
+          "text:Select for download",
+          "above"
+        ],
+        [
+          "download",
+          "[data-tour='download']",
+          "above"
+        ],
+        [
+          "rail",
+          "[data-tour='rail']"
+        ],
+        [
+          "tabs",
+          "nav[aria-label='Sections']"
+        ],
+        [
+          "evaluations",
+          "[data-tour='evaluations']"
+        ],
+        [
+          "compounds",
+          "text:GOL"
+        ],
+        [
+          "data",
+          "text:Data",
+          "down"
+        ]
+      ]
+    },
+    {
+      "name": "model-download-menu",
+      "url": "/entries/dpdb_v2rohesu/models/dpdb_v2rohesu_m_002",
+      "actions": [
+        {
+          "click": "[data-tour='download'] button"
+        }
+      ],
+      "clip": [
+        960,
+        48,
+        480,
+        190
+      ],
+      "targets": [
+        [
+          "fasta",
+          "text:FASTA Sequence"
+        ],
+        [
+          "coordinates",
+          "text:Coordinates (CIF)"
+        ],
+        [
+          "sf",
+          "text:Structure Factors (CIF)"
+        ]
+      ],
+      "details": false
+    },
+    {
+      "name": "model-structure",
+      "url": "/entries/dpdb_v2rohesu/models/dpdb_v2rohesu_m_002?tab=structure",
+      "load": "load",
+      "wait": 30000,
+      "gpu": true,
+      "clip": [
+        356,
+        140,
+        1068,
+        820
+      ],
+      "targets": [
+        [
+          "summary",
+          ".hetstar [data-hetstar-part='rail']"
+        ],
+        [
+          "canvas",
+          ".hetstar canvas"
+        ],
+        [
+          "switchboard",
+          "text:Models switchboard"
+        ],
+        [
+          "tray",
+          ".hetstar [data-hetstar-part='tray']"
+        ],
+        [
+          "lanes",
+          "text:Sequence"
+        ]
+      ]
+    },
+    {
+      "name": "model-experiment",
+      "url": "/entries/dpdb_v2rohesu/models/dpdb_v2rohesu_m_002?tab=experiment",
+      "clip": [
+        356,
+        100,
+        1084,
+        900
+      ],
+      "targets": [
+        [
+          "snapshot",
+          "text:Experimental data snapshot",
+          "down"
+        ],
+        [
+          "crystal",
+          "text:Crystal data",
+          "down"
+        ],
+        [
+          "collection",
+          "text:Data collection",
+          "down"
+        ],
+        [
+          "refinement",
+          "text:Refinement statistics",
+          "down"
+        ],
+        [
+          "rms",
+          "text:RMS deviations",
+          "down"
+        ],
+        [
+          "software",
+          "text:Software",
+          "down"
+        ]
+      ]
+    },
+    {
+      "name": "model-versions",
+      "url": "/entries/dpdb_v2rohesu/models/dpdb_v2rohesu_m_002?tab=versions",
+      "clip": [
+        356,
+        100,
+        1084,
+        200
+      ],
+      "targets": [
+        [
+          "header",
+          "text:Version Number",
+          "wide"
+        ],
+        [
+          "row",
+          "text:Initial sync",
+          "wide"
+        ]
+      ],
+      "details": false
+    },
+    {
+      "name": "entry-sequence",
+      "url": "/entries/dpdb_q9gnpzp8?tab=sequence",
+      "clip": [
+        356,
+        100,
+        1084,
+        560
+      ],
+      "targets": [
+        [
+          "chain",
+          "text:Chain|x<900"
+        ],
+        [
+          "fit",
+          "text:Fit"
+        ],
+        [
+          "lanes",
+          "text:Secondary structure",
+          "down,wide"
+        ]
+      ],
+      "wait": 10000
+    },
+    {
+      "name": "hetstar",
+      "url": "/entries/dpdb_v2rohesu/models/dpdb_v2rohesu_m_002?tab=structure",
+      "load": "load",
+      "wait": 25000,
+      "gpu": true,
+      "ready": ".hetstar canvas",
+      "snapshots": [
+        {
+          "name": "hs-overview",
+          "clip": [
+            356,
+            140,
+            1068,
+            820
+          ],
+          "details": false,
+          "targets": [
+            [
+              "panel",
+              ".hetstar [data-hetstar-part='rail']"
+            ],
+            [
+              "view",
+              "box:628,168,374,620"
+            ],
+            [
+              "tray",
+              ".hetstar [data-hetstar-part='tray']"
+            ],
+            [
+              "switchboard",
+              ".hetstar [data-hetstar-part='switchboard']"
+            ],
+            [
+              "lanes",
+              "aria:fold the sequence panel away"
+            ]
+          ]
+        },
+        {
+          "name": "hs-toolbar",
+          "clip": "targets",
+          "pad": 40,
+          "details": false,
+          "targets": [
+            [
+              "style",
+              "aria:style board"
+            ],
+            [
+              "density",
+              "aria:density"
+            ],
+            [
+              "selection",
+              "aria:selection and conformer states"
+            ],
+            [
+              "fullscreen",
+              "aria:Show full screen"
+            ]
+          ]
+        },
+        {
+          "name": "hs-density-flyout",
+          "actions": [
+            {
+              "hover": "aria:density",
+              "wait": 2000
+            }
+          ],
+          "clip": "targets",
+          "pad": 36,
+          "details": false,
+          "targets": [
+            [
+              "maps",
+              "text:Maps"
+            ],
+            [
+              "contour",
+              "aria:2Fo-Fc contour level"
+            ],
+            [
+              "fofc",
+              "prefix:Fo-Fc"
+            ],
+            [
+              "opacity",
+              "aria:map opacity"
+            ],
+            [
+              "grid",
+              "text:Grid"
+            ],
+            [
+              "color",
+              "text:Color"
+            ]
+          ],
+          "zoom": 1.6
+        },
+        {
+          "name": "hs-density-on",
+          "actions": [
+            {
+              "click": "aria:density",
+              "force": true,
+              "wait": 25000
+            },
+            {
+              "move": [
+                200,
+                600
+              ],
+              "wait": 1500
+            }
+          ],
+          "clip": [
+            356,
+            140,
+            1068,
+            820
+          ],
+          "details": false,
+          "targets": [
+            [
+              "density",
+              "aria:density"
+            ]
+          ]
+        },
+        {
+          "name": "hs-residue",
+          "actions": [
+            {
+              "lane": {
+                "label": "Conformers",
+                "residue": 196,
+                "first": 1,
+                "last": 321
+              },
+              "wait": 4000
+            }
+          ],
+          "clip": [
+            356,
+            790,
+            1068,
+            170
+          ],
+          "details": false,
+          "targets": [
+            [
+              "chip",
+              "prefix:PHE A/196"
+            ],
+            [
+              "readout",
+              "prefix:PHE A/196 ("
+            ]
+          ]
+        },
+        {
+          "name": "hs-right-click",
+          "actions": [
+            {
+              "move": [
+                200,
+                600
+              ],
+              "wait": 800
+            },
+            {
+              "rightclick": [
+                813,
+                470
+              ],
+              "wait": 2000
+            }
+          ],
+          "clip": "targets",
+          "pad": 60,
+          "details": false,
+          "targets": [
+            [
+              "clip",
+              "aria:clip around selection"
+            ],
+            [
+              "distances",
+              "aria:conformer distances"
+            ],
+            [
+              "clear",
+              "aria:clear measurements"
+            ]
+          ]
+        },
+        {
+          "name": "hs-clipped",
+          "actions": [
+            {
+              "clickrel": {
+                "of": "aria:conformer distances",
+                "dx": -24
+              },
+              "wait": 2500
+            },
+            {
+              "click": "text:density + model",
+              "force": true,
+              "wait": 5000
+            },
+            {
+              "press": "Escape",
+              "wait": 800
+            },
+            {
+              "move": [
+                200,
+                600
+              ],
+              "wait": 800
+            },
+            {
+              "wheel": {
+                "at": [
+                  813,
+                  470
+                ],
+                "dy": -400,
+                "times": 6
+              },
+              "wait": 2500
+            },
+            {
+              "move": [
+                200,
+                600
+              ],
+              "wait": 1500
+            }
+          ],
+          "clip": [
+            356,
+            140,
+            1068,
+            820
+          ],
+          "details": false,
+          "targets": []
+        },
+        {
+          "name": "hs-selection-flyout",
+          "actions": [
+            {
+              "hover": "aria:selection and conformer states",
+              "wait": 2500
+            }
+          ],
+          "clip": "targets",
+          "pad": 36,
+          "details": false,
+          "targets": [
+            [
+              "title",
+              "prefix:PHE A/196|x>600"
+            ],
+            [
+              "support",
+              "text:Conformer support, main model"
+            ],
+            [
+              "floor",
+              "text:Occupancy floor"
+            ],
+            [
+              "bonds",
+              "text:Bonds"
+            ],
+            [
+              "states",
+              "text:Conformer state"
+            ]
+          ],
+          "zoom": 1.6
+        },
+        {
+          "name": "hs-style-board",
+          "actions": [
+            {
+              "move": [
+                200,
+                600
+              ],
+              "wait": 800
+            },
+            {
+              "press": "Escape",
+              "wait": 800
+            },
+            {
+              "click": "aria:style board",
+              "force": true,
+              "wait": 2500
+            }
+          ],
+          "clip": "targets",
+          "pad": 30,
+          "details": false,
+          "targets": [
+            [
+              "colour",
+              "text:Colour"
+            ],
+            [
+              "representation",
+              "text:Representation"
+            ],
+            [
+              "all",
+              "text:all"
+            ],
+            [
+              "look",
+              "text:Look"
+            ],
+            [
+              "motion",
+              "text:Motion"
+            ],
+            [
+              "heterogeneity",
+              "text:Heterogeneity"
+            ]
+          ]
+        },
+        {
+          "name": "hs-switchboard",
+          "actions": [
+            {
+              "press": "Escape",
+              "wait": 1000
+            },
+            {
+              "move": [
+                200,
+                600
+              ],
+              "wait": 800
+            }
+          ],
+          "clip": "targets",
+          "pad": 20,
+          "details": false,
+          "targets": [
+            [
+              "main",
+              "aria:make qFit model the main view"
+            ],
+            [
+              "shown",
+              "aria:hide qFit model in the main view"
+            ],
+            [
+              "replica",
+              "aria:hide the replica of qFit model"
+            ],
+            [
+              "style",
+              "aria:style of qFit model"
+            ],
+            [
+              "ref",
+              "aria:the other models are compared against this one"
+            ],
+            [
+              "member",
+              "aria:next member"
+            ],
+            [
+              "fold",
+              "aria:fold the Models Switchboard away"
+            ]
+          ]
+        },
+        {
+          "name": "hs-sequence",
+          "clip": "targets",
+          "pad": 16,
+          "details": false,
+          "targets": [
+            [
+              "fold",
+              "aria:fold the sequence panel away"
+            ],
+            [
+              "chain",
+              "aria:chain"
+            ],
+            [
+              "counts",
+              "text:res"
+            ],
+            [
+              "colour",
+              "aria:what the residues are coloured by"
+            ],
+            [
+              "zoom",
+              "aria:zoom out"
+            ],
+            [
+              "fit",
+              "aria:zoom"
+            ],
+            [
+              "lanes",
+              "aria:choose which lanes are shown"
+            ],
+            [
+              "hide",
+              "aria:hide the Conformers lane"
+            ],
+            [
+              "readout",
+              "prefix:PHE A/196 ("
+            ]
+          ]
+        },
+        {
+          "name": "hs-entry-panel",
+          "clip": "targets",
+          "pad": 16,
+          "details": false,
+          "targets": [
+            [
+              "hide",
+              "aria:hide the entry panel"
+            ],
+            [
+              "experiment",
+              "text:Experiment|x<620"
+            ],
+            [
+              "source",
+              "text:Source|x<620"
+            ],
+            [
+              "main",
+              "text:Main model|x<620"
+            ],
+            [
+              "metrics",
+              "prefix:Catalogue metrics|x<620"
+            ],
+            [
+              "info",
+              "aria:what R-work is"
+            ],
+            [
+              "files",
+              "prefix:Files|x<620"
+            ]
+          ],
+          "zoom": 1.8
+        }
+      ]
+    }
+  ],
+  "scale": 2,
+  "views": [
+    {
+      "name": "hs-toolbar-map",
+      "source": "hs-toolbar",
+      "clip": "targets",
+      "pad": 14,
+      "zoom": 2.5,
+      "markers": "below",
+      "targets": [
+        [
+          "style",
+          "aria:style board"
+        ],
+        [
+          "density",
+          "aria:density"
+        ],
+        [
+          "selection",
+          "aria:selection and conformer states"
+        ],
+        [
+          "fullscreen",
+          "aria:Show full screen"
+        ]
+      ]
+    },
+    {
+      "name": "hs-right-click-map",
+      "source": "hs-right-click",
+      "clip": [
+        806,
+        460,
+        250,
+        245
+      ],
+      "zoom": 2,
+      "targets": [
+        [
+          "residue",
+          "text:PHE A 196"
+        ],
+        [
+          "modes",
+          "box:902,466,106,26"
+        ],
+        [
+          "chips",
+          "box:828,525,90,22"
+        ],
+        [
+          "expand",
+          "box:1000,525,48,22"
+        ],
+        [
+          "locus",
+          "text:+ create locus"
+        ],
+        [
+          "clip",
+          "aria:clip around selection"
+        ],
+        [
+          "radius",
+          "text:radius"
+        ],
+        [
+          "bonds",
+          "text:2 bonds"
+        ],
+        [
+          "representation",
+          "text:representation"
+        ],
+        [
+          "reset",
+          "text:reset all"
+        ]
+      ]
+    },
+    {
+      "name": "hs-style-board-map",
+      "source": "hs-style-board",
+      "clip": [
+        622,
+        185,
+        386,
+        616
+      ],
+      "zoom": 1.5,
+      "targets": [
+        [
+          "colour",
+          "text:Colour"
+        ],
+        [
+          "representation",
+          "text:Representation"
+        ],
+        [
+          "ref",
+          "aria:the model every comparison is made against"
+        ],
+        [
+          "all",
+          "text:all|x<880"
+        ],
+        [
+          "model",
+          "text:qFit|x<1000"
+        ],
+        [
+          "shown",
+          "text:shown"
+        ],
+        [
+          "look",
+          "text:Look"
+        ],
+        [
+          "mesh",
+          "text:mesh"
+        ],
+        [
+          "close",
+          "aria:close the board"
+        ]
+      ]
+    },
+    {
+      "name": "hs-card-buttons",
+      "source": "hs-switchboard",
+      "clip": "targets",
+      "pad": 14,
+      "zoom": 2.5,
+      "markers": "below",
+      "targets": [
+        [
+          "main",
+          "aria:make qFit model the main view"
+        ],
+        [
+          "shown",
+          "aria:hide qFit model in the main view"
+        ],
+        [
+          "replica",
+          "aria:hide the replica of qFit model"
+        ],
+        [
+          "style",
+          "aria:style of qFit model"
+        ]
+      ]
+    },
+    {
+      "name": "hs-switchboard-map",
+      "source": "hs-switchboard",
+      "clip": [
+        1005,
+        150,
+        400,
+        600
+      ],
+      "zoom": 1.5,
+      "targets": [
+        [
+          "fold",
+          "aria:fold the Models Switchboard away"
+        ],
+        [
+          "replicas",
+          "text:3/4 replicas"
+        ],
+        [
+          "member",
+          "aria:next member"
+        ],
+        [
+          "ref",
+          "aria:the other models are compared against this one"
+        ],
+        [
+          "card",
+          "text:qFit model|x>1000"
+        ]
+      ]
+    },
+    {
+      "name": "hs-sequence-left",
+      "source": "hs-sequence",
+      "clip": [
+        356,
+        790,
+        820,
+        135
+      ],
+      "zoom": 0.84,
+      "targets": [
+        [
+          "fold",
+          "aria:fold the sequence panel away"
+        ],
+        [
+          "chain",
+          "aria:chain"
+        ],
+        [
+          "counts",
+          "box:890,803,268,20"
+        ],
+        [
+          "lanes",
+          "aria:choose which lanes are shown"
+        ],
+        [
+          "hide",
+          "aria:hide the Conformers lane"
+        ]
+      ]
+    },
+    {
+      "name": "hs-sequence-right",
+      "source": "hs-sequence",
+      "clip": [
+        1170,
+        793,
+        254,
+        38
+      ],
+      "zoom": 2.5,
+      "markers": "below",
+      "targets": [
+        [
+          "chip",
+          "box:1178,804,68,22"
+        ],
+        [
+          "clear",
+          "aria:clear selection"
+        ],
+        [
+          "colour",
+          "aria:what the residues are coloured by"
+        ],
+        [
+          "zoomout",
+          "aria:zoom out"
+        ],
+        [
+          "fit",
+          "text:fit|x>1300"
+        ],
+        [
+          "zoomin",
+          "aria:zoom in"
+        ]
+      ]
+    },
+    {
+      "name": "hs-clipped-zoom",
+      "source": "hs-clipped",
+      "clip": [
+        655,
+        290,
+        175,
+        175
+      ],
+      "zoom": 3.4,
+      "targets": []
+    },
+    {
+      "name": "hs-replicas",
+      "source": "hs-clipped",
+      "clip": [
+        1008,
+        160,
+        395,
+        440
+      ],
+      "zoom": 1.5,
+      "targets": [
+        [
+          "deposited",
+          "text:Deposited model|x>1000"
+        ],
+        [
+          "qfit",
+          "text:qFit model|x>1000"
+        ]
+      ]
+    }
+  ]
+}

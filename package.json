@@ -1,0 +1,26 @@
+{
+  "name": "prototype-dpdb-docs",
+  "version": "1.0.0",
+  "description": "Draft documentation preview for the Dynamic PDB (Prism project), built with MyST",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "myst build --html",
+    "start": "myst start",
+    "check": "myst build --html --check-links",
+    "lint": "python3 scripts/style_check.py docs && python3 scripts/link_terms.py --check",
+    "terms": "python3 scripts/link_terms.py",
+    "build:execute": "myst build --html --execute",
+    "deploy": "zsh scripts/deploy_pages.sh"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "mystmd": "^1.15.0"
+  }
+}
